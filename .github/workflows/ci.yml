@@ -1,8 +1,10 @@
-name: basic ci
+
+name: Basic CI
 
 on:
   push:
     branches: [master]
+
   pull_request:
     branches: [master]
 
@@ -10,20 +12,18 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
-  steps:
-    - name: checkout repository
-      uses: checkout@v6
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
 
-    - name: setup node.js
-      uses: action/setup-node@v6
-      with:
-        node-version: 24
-        cache: npm
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
 
-    - name: install frontend dependencies
-      run: npm ci
-    
-    - name: create production build
-      run: npm run build
-    
+      - name: Install frontend dependencies
+        run: npm ci
 
+      - name: Create production build
+        run: npm run build
